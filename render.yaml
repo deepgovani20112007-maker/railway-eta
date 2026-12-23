@@ -35,7 +35,7 @@ services:
       - key: INFERENCE_READ_TIMEOUT
         value: 75s
       - key: CORS_ALLOWED_ORIGINS
-        value: https://railway-eta-frontend.onrender.com
+        value: https://railway-eta-frontend-m2qf.onrender.com
 
   - type: web
     name: railway-eta-frontend
