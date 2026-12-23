@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 238 241 244; --panel: 255 255 255; --panel2: 244 247 249; --line: 212 219 226;
+  --ink: 22 30 38; --muted: 96 111 126; --accent: 10 120 180; --ok: 21 140 85; --warn: 176 105 0; --bad: 200 45 45;
+}
+.dark {
+  --bg: 13 18 23; --panel: 20 27 34; --panel2: 27 36 45; --line: 41 53 64;
+  --ink: 226 232 238; --muted: 135 150 165; --accent: 92 184 232; --ok: 63 191 127; --warn: 245 165 36; --bad: 239 83 80;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .card { @apply rounded-md border border-line bg-panel; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded border border-line bg-panel2 px-3 py-1.5 text-sm font-medium transition-colors hover:border-accent disabled:opacity-50; }
+  .btn-primary { @apply border-accent bg-accent text-bg hover:opacity-90; }
+  .field { @apply rounded border border-line bg-panel2 px-2 py-1.5 text-sm text-ink placeholder:text-muted; }
+  .label { @apply text-xs text-muted; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.leaflet-container { background: rgb(var(--panel2)); font-family: Barlow, system-ui, sans-serif; }

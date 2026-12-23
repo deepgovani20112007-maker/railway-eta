@@ -1,0 +1,18 @@
+{
+  "corridor_id": "WR-MAIN",
+  "name": "Mumbai - Vadodara Western Corridor",
+  "timezone": "Asia/Kolkata",
+  "stations": [
+    {"seq": 0,  "code": "MMCT", "name": "Mumbai Central", "lat": 18.9696, "lon": 72.8193, "km_from_prev": 0,  "sched_run_min": 0,  "sched_dwell_min": 0},
+    {"seq": 1,  "code": "BVI",  "name": "Borivali",       "lat": 19.2307, "lon": 72.8567, "km_from_prev": 32, "sched_run_min": 27, "sched_dwell_min": 2},
+    {"seq": 2,  "code": "BSR",  "name": "Vasai Road",     "lat": 19.3833, "lon": 72.8222, "km_from_prev": 22, "sched_run_min": 18, "sched_dwell_min": 1},
+    {"seq": 3,  "code": "PLG",  "name": "Palghar",        "lat": 19.6970, "lon": 72.7690, "km_from_prev": 42, "sched_run_min": 35, "sched_dwell_min": 1},
+    {"seq": 4,  "code": "DRD",  "name": "Dahanu Road",    "lat": 19.9700, "lon": 72.7140, "km_from_prev": 40, "sched_run_min": 33, "sched_dwell_min": 1},
+    {"seq": 5,  "code": "VAPI", "name": "Vapi",           "lat": 20.3715, "lon": 72.9040, "km_from_prev": 52, "sched_run_min": 43, "sched_dwell_min": 2},
+    {"seq": 6,  "code": "BL",   "name": "Valsad",         "lat": 20.5992, "lon": 72.9342, "km_from_prev": 38, "sched_run_min": 32, "sched_dwell_min": 1},
+    {"seq": 7,  "code": "NVS",  "name": "Navsari",        "lat": 20.9467, "lon": 72.9520, "km_from_prev": 40, "sched_run_min": 33, "sched_dwell_min": 1},
+    {"seq": 8,  "code": "ST",   "name": "Surat",          "lat": 21.2049, "lon": 72.8411, "km_from_prev": 35, "sched_run_min": 29, "sched_dwell_min": 3},
+    {"seq": 9,  "code": "BH",   "name": "Bharuch",        "lat": 21.7051, "lon": 72.9959, "km_from_prev": 60, "sched_run_min": 49, "sched_dwell_min": 2},
+    {"seq": 10, "code": "BRC",  "name": "Vadodara",       "lat": 22.3072, "lon": 73.1812, "km_from_prev": 68, "sched_run_min": 56, "sched_dwell_min": 0}
+  ]
+}
