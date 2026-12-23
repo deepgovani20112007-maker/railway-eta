@@ -16,6 +16,15 @@ def test_health_503_without_artifacts(tmp_path):
         assert c.post("/v1/predict-route-eta", json=make_payload()).status_code == 503
 
 
+def test_prediction_route_requires_configured_key(artifact_dir):
+    with TestClient(create_app(artifact_dir, api_key="test-secret")) as c:
+        assert c.post("/v1/predict-route-eta", json=make_payload()).status_code == 401
+        assert c.post("/v1/predict-route-eta", json=make_payload(), headers={"X-Inference-Key": "wrong"}).status_code == 401
+        response = c.post("/v1/predict-route-eta", json=make_payload(), headers={"X-Inference-Key": "test-secret"})
+        assert response.status_code == 200
+        assert response.json()["train_id"] == "WR1001"
+
+
 def test_predict_shape_and_invariants(client):
     r = client.post("/v1/predict-route-eta", json=make_payload())
     assert r.status_code == 200

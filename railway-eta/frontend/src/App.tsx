@@ -1,16 +1,17 @@
-import { useEffect } from "react";
-import { AccuracyPanel } from "./components/AccuracyPanel";
+import { lazy, Suspense, useEffect } from "react";
 import { AlertsHost } from "./components/AlertsHost";
-import { CorridorBoard } from "./components/CorridorBoard";
-import { CorridorMap } from "./components/CorridorMap";
-import { PassengerView } from "./components/PassengerView";
-import { Simulator } from "./components/Simulator";
-import { TrainDetail } from "./components/TrainDetail";
 import { Banner, cx } from "./components/ui";
 import { useCorridor, useTrains } from "./hooks/queries";
 import { useAlertEngine } from "./hooks/useAlertEngine";
 import { useUi } from "./store/ui";
 import type { View } from "./types";
+
+const AccuracyPanel = lazy(() => import("./components/AccuracyPanel").then((m) => ({ default: m.AccuracyPanel })));
+const CorridorBoard = lazy(() => import("./components/CorridorBoard").then((m) => ({ default: m.CorridorBoard })));
+const CorridorMap = lazy(() => import("./components/CorridorMap").then((m) => ({ default: m.CorridorMap })));
+const PassengerView = lazy(() => import("./components/PassengerView").then((m) => ({ default: m.PassengerView })));
+const Simulator = lazy(() => import("./components/Simulator").then((m) => ({ default: m.Simulator })));
+const TrainDetail = lazy(() => import("./components/TrainDetail").then((m) => ({ default: m.TrainDetail })));
 
 const TABS: { id: View; label: string }[] = [
   { id: "board", label: "Corridor board" }, { id: "detail", label: "Train detail" }, { id: "map", label: "Map" },
@@ -67,15 +68,17 @@ export default function App() {
       <main id="main" className="mx-auto max-w-7xl space-y-4 px-4 py-5">
         {trains.error && <Banner tone="bad">Cannot reach the gateway ({(trains.error as Error).message}). Showing the last data received; retrying every few seconds.</Banner>}
         {fallback && <Banner tone="warn">The ML forecast service is unavailable. The gateway is serving naive propagation estimates until it recovers.</Banner>}
-        {mode === "passenger" ? <PassengerView /> : (
-          <>
-            {view === "board" && <CorridorBoard />}
-            {view === "detail" && <TrainDetail />}
-            {view === "map" && <CorridorMap />}
-            {view === "sim" && <Simulator />}
-            {view === "accuracy" && <AccuracyPanel />}
-          </>
-        )}
+        <Suspense fallback={<div className="rounded border border-line bg-panel p-6 text-center text-muted" role="status">Loading view…</div>}>
+          {mode === "passenger" ? <PassengerView /> : (
+            <>
+              {view === "board" && <CorridorBoard />}
+              {view === "detail" && <TrainDetail />}
+              {view === "map" && <CorridorMap />}
+              {view === "sim" && <Simulator />}
+              {view === "accuracy" && <AccuracyPanel />}
+            </>
+          )}
+        </Suspense>
       </main>
       <AlertsHost />
     </div>

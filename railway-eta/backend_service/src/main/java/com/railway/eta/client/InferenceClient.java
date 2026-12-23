@@ -11,16 +11,22 @@ import org.springframework.web.client.RestClientException;
 public class InferenceClient {
     private static final Logger log = LoggerFactory.getLogger(InferenceClient.class);
     private final RestClient rest;
+    private final String apiKey;
 
-    public InferenceClient(RestClient inferenceRestClient) { this.rest = inferenceRestClient; }
+    public InferenceClient(RestClient inferenceRestClient, com.railway.eta.config.AppProperties properties) {
+        this.rest = inferenceRestClient;
+        this.apiKey = properties.inference().apiKey();
+    }
 
     public InferenceResponse predict(InferenceRequest request) {
         try {
-            InferenceResponse body = rest.post().uri("/v1/predict-route-eta")
+            var call = rest.post().uri("/v1/predict-route-eta")
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(request)
-                    .retrieve()
-                    .body(InferenceResponse.class);
+                    .body(request);
+            if (apiKey != null && !apiKey.isBlank()) {
+                call.header("X-Inference-Key", apiKey);
+            }
+            InferenceResponse body = call.retrieve().body(InferenceResponse.class);
             if (body == null || body.stops() == null) {
                 throw new InferenceUnavailableException("Empty response from inference service", null);
             }

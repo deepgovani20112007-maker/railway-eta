@@ -1,0 +1,13 @@
+{
+  "name": "railway-eta",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace eta-dashboard",
+    "build": "npm run build --workspace eta-dashboard",
+    "typecheck": "npm run typecheck --workspace eta-dashboard"
+  }
+}

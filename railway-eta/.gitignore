@@ -7,3 +7,12 @@ target/
 ml_pipeline/data/*.csv
 ml_pipeline/artifacts/*
 !ml_pipeline/artifacts/.gitkeep
+!ml_pipeline/artifacts/eta_model_p10.txt
+!ml_pipeline/artifacts/eta_model_p50.txt
+!ml_pipeline/artifacts/eta_model_p90.txt
+!ml_pipeline/artifacts/feature_schema.json
+
+# Local environment values
+.env
+.env.*
+!.env.example

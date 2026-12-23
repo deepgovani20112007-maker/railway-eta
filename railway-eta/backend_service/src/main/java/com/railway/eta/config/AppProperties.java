@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "eta")
 public record AppProperties(Inference inference, Store store, Demo demo, Stale stale, Cache cache, Cors cors) {
-    public record Inference(String baseUrl, Duration connectTimeout, Duration readTimeout) {}
+    public record Inference(String baseUrl, Duration connectTimeout, Duration readTimeout, String apiKey) {}
     public record Store(String type) {}
     public record Demo(boolean enabled, int trainCount, long tickMs) {}
     public record Stale(long thresholdSeconds) {}
